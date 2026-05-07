@@ -10,5 +10,18 @@ services:
       - postgres_data:/var/lib/postgresql/data
     restart: always
 
+  web:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    volumes:
+      - media_data:/app/media
+    restart: always
+
 volumes:
   postgres_data:
+  media_data:
